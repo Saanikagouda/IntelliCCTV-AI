@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IntelliCCTV AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>IntelliCCTV AI</h1>
+        <p>Intelligent CCTV Video Analysis System</p>
+    </header>
+
+    <main class="container">
+
+        <section class="card">
+            <h2>Welcome to IntelliCCTV</h2>
+            <p>
+                Analyse recorded CCTV videos using Artificial Intelligence.
+                Upload footage, search for activity and retrieve relevant
+                original video clips with timestamps.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>1. Upload CCTV Video</h2>
+            <p>Select a recorded CCTV video to begin analysis.</p>
+
+            <div class="upload-box">
+                <form method="POST" enctype="multipart/form-data">
+                    <input
+                        type="file"
+                        name="video"
+                        accept="video/*"
+                        required
+                    >
+
+                    <br><br>
+
+                    <button type="submit">Upload Video</button>
+                </form>
+
+                {% if message %}
+                    <p>{{ message }}</p>
+                {% endif %}
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>2. Search CCTV Footage</h2>
+            <p>
+                Enter a question about the activity you want to find
+                in the uploaded video.
+            </p>
+
+            <form action="/search" method="POST">
+                <input
+                    type="text"
+                    name="query"
+                    placeholder="Example: Show people walking near the gate"
+                    required
+                >
+
+                <br><br>
+
+                <label for="language"><strong>Voice Output Language:</strong></label>
+
+                <br><br>
+
+                <select name="language" id="language">
+                    <option value="en">English</option>
+                    <option value="kn">Kannada</option>
+                    <option value="hi">Hindi</option>
+                    <option value="te">Telugu</option>
+                    <option value="ta">Tamil</option>
+                </select>
+
+                <br><br>
+
+                <button type="submit">Search CCTV</button>
+            </form>
+
+            <p>
+                <strong>Example searches:</strong>
+                <br>
+                Show people walking
+                <br>
+                Find cars in the video
+                <br>
+                Show motorcycle activity
+                <br>
+                At what time was vehicle activity observed?
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>How It Works</h2>
+            <p>1. Upload a recorded CCTV video.</p>
+            <p>2. AI analyses people and vehicle activity.</p>
+            <p>3. Enter a search question.</p>
+            <p>4. View the selected original CCTV footage and report.</p>
+            <p>5. Listen to the result in your selected language.</p>
+        </section>
+
+        <section class="card">
+            <p>
+                <strong>Note:</strong>
+                Search results are based on detected objects and activity.
+                They do not independently confirm events such as accidents
+                or theft.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        IntelliCCTV AI | Smart Video Analysis
+    </footer>
+
+</body>
+</html>

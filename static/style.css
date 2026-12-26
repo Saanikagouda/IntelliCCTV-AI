@@ -1,0 +1,140 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1220;
+    color: #f1f5f9;
+    min-height: 100vh;
+}
+
+.header {
+    background: linear-gradient(135deg, #172337, #102f4b);
+    padding: 30px 40px;
+    border-bottom: 1px solid #334155;
+    text-align: center;
+}
+
+.header h1 {
+    color: #38bdf8;
+    font-size: 34px;
+    letter-spacing: 1px;
+}
+
+.header p {
+    color: #cbd5e1;
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 35px auto;
+    padding: 15px 20px;
+}
+
+.card {
+    background: #172337;
+    padding: 28px;
+    border-radius: 14px;
+    border: 1px solid #334155;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
+}
+
+.card h2 {
+    margin-bottom: 16px;
+    color: #38bdf8;
+    font-size: 21px;
+}
+
+.card p {
+    color: #cbd5e1;
+    margin-bottom: 16px;
+    line-height: 1.7;
+}
+
+.upload-box {
+    background: #101d30;
+    border: 2px dashed #38bdf8;
+    padding: 30px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+input[type="file"] {
+    margin: 15px 0;
+    color: white;
+    max-width: 100%;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 14px;
+    background: #0b1220;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+input[type="text"]:focus {
+    border-color: #38bdf8;
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+button {
+    background: #0284c7;
+    color: white;
+    padding: 13px 26px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #0369a1;
+    transform: translateY(-1px);
+}
+
+.footer {
+    text-align: center;
+    color: #94a3b8;
+    padding: 25px;
+    border-top: 1px solid #29384d;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .header {
+        padding: 25px 15px;
+    }
+
+    .header h1 {
+        font-size: 27px;
+    }
+
+    .container {
+        margin: 20px auto;
+        padding: 12px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .upload-box {
+        padding: 20px;
+    }
+}
